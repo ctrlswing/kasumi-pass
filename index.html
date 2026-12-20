@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121511" />
+    <title>Kasumi Pass</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='4' fill='%23953721'/%3E%3Cpath fill='none' stroke='%23fff2cc' stroke-width='3' d='M6 10Q20 13 34 10M8 17h24M13 12l-2 19M27 12l2 19'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="/kasumi-pass/assets/index-Dt6fclZH.js"></script>
+    <link rel="stylesheet" crossorigin href="/kasumi-pass/assets/index-Bwy8cTLt.css">
+  </head>
+  <body data-mode="loading">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="volume" viewBox="0 0 24 24">
+          <path d="M3.5 9h4l5-4.5v15L7.5 15h-4zM16 8c2.4 2 2.4 6 0 8M19 5c4 3.6 4 10.4 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M3.5 9h4l5-4.5v15L7.5 15h-4zM16.5 9.5l5 5m0-5-5 5" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M3.5 9V4H9M15 4h5.5v5m0 6v5H15M9 20H3.5v-5" />
+        </symbol>
+        <symbol id="shrink" viewBox="0 0 24 24">
+          <path d="M9 4v5H3.5M20.5 9H15V4m0 16v-5h5.5M3.5 15H9v5" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" /></symbol>
+      </defs>
+    </svg>
+    <canvas
+      id="world"
+      tabindex="-1"
+      aria-label="Kasumi Pass. Explore the mountainside, bridge, and shrine."
+    ></canvas>
+    <div id="loading" role="status">
+      <div class="crest">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="26" />
+          <circle cx="30" cy="30" r="22.5" stroke-width=".65" />
+          <g id="petal">
+            <ellipse cx="30" cy="18.7" rx="5.73" ry="9.12" />
+            <path d="M30 30V12.2" />
+          </g>
+          <use href="#petal" transform="rotate(120 30 30)" />
+          <use href="#petal" transform="rotate(240 30 30)" />
+        </svg>
+      </div>
+      <span id="loadText">Kasumi Pass</span>
+      <button id="retry" hidden>Try again</button>
+    </div>
+    <main id="opening" aria-label="Title screen" hidden>
+      <h1>Kasumi Pass</h1>
+      <button id="begin" aria-label="Begin walk">Begin</button>
+      <button id="tour" aria-label="Watch a 30 second walk. Move or click to take over.">Watch 30s</button>
+      <button id="openSettings" aria-label="Settings">Settings</button>
+    </main>
+    <nav id="tools" hidden aria-label="Experience settings">
+      <button id="sound" title="Mute sound (M)" aria-label="Mute sound">
+        <svg><use href="#volume" /></svg>
+      </button>
+      <button id="fullscreen" title="Full screen" aria-label="Full screen">
+        <svg><use href="#expand" /></svg>
+      </button>
+    </nav>
+    <section id="menu" aria-labelledby="menuTitle" hidden>
+      <div class="sheet">
+        <div class="dateline">Shinano Province <span></span> Autumn 1281</div>
+        <h2 id="menuTitle">Walk paused</h2>
+        <button class="start" id="resume">
+          <i
+            ><svg><use href="#arrow" /></svg></i
+          ><span>Resume</span>
+        </button>
+        <div class="keymap">
+          <div><span>Walk</span><kbd>W A S D</kbd></div>
+          <div><span>Orbit</span><kbd>Mouse or arrows</kbd></div>
+          <div><span>Quicken pace</span><kbd>Shift</kbd></div>
+          <div><span>Focus</span><kbd>Hold F</kbd></div>
+          <div><span>Interact</span><kbd>E</kbd></div>
+          <div><span>Pause</span><kbd>Esc</kbd></div>
+        </div>
+        <p class="touchGuide">Drag on the left to move and on the right to look. Tap a prompt to interact.</p>
+        <div class="prefs">
+          <label
+            >Sound<input aria-label="Sound volume" type="range" min="0" max="100" id="level" value="72"
+          /></label>
+          <label
+            >Look sensitivity<input
+              aria-label="Look sensitivity"
+              type="range"
+              min="25"
+              max="180"
+              id="look"
+              value="85"
+          /></label>
+          <label
+            >Graphics<select id="detail">
+              <option value="auto">Quality · Adaptive</option>
+              <option value="high">Ultra · 4K</option>
+              <option value="native">Cinematic · Native</option>
+              <option value="low">Performance</option>
+            </select></label
+          >
+          <label>Camera sway<input type="checkbox" id="sway" checked /></label>
+        </div>
+        <div class="secondary">
+          <button id="menuFull">Full screen</button><button id="restart">Trailhead</button
+          ><button id="returnTitle">Title screen</button>
+        </div>
+      </div>
+    </section>
+    <aside id="play" hidden aria-label="Walking controls">
+      <button id="pauseBtn" aria-label="Pause" title="Pause">
+        <svg><use href="#pause" /></svg>
+      </button>
+      <div id="guide">
+        <span><kbd>W A S D</kbd> Walk</span><span><kbd id="mouseHint">Mouse</kbd> Look</span
+        ><span><kbd>E</kbd> Interact</span><span><kbd>Esc</kbd> Pause</span>
+      </div>
+      <div id="mobileHint">Drag left to walk · Drag right to look</div>
+      <button id="interact" hidden><kbd>E</kbd><span></span></button>
+      <div id="stick" hidden><i></i></div>
+    </aside>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>
